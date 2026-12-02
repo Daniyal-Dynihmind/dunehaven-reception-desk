@@ -1,0 +1,188 @@
+/* Dunehaven — warm white glass, stone and charcoal */
+.desk-login, .desk-board {
+  --stone: #766450;
+  --line: #e3ded6;
+  --quiet: #655f58;
+  --display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  margin: clamp(28px, 5vw, 64px) 0;
+  color: #282622;
+}
+
+.desk-kicker {
+  margin: 0 0 14px;
+  color: #796954;
+  font: 650 .72rem/1.4 system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.desk-muted { color: var(--quiet); line-height: 1.6; }
+.desk-error { color: #8b3437; line-height: 1.5; }
+
+/* Sign-in: frosted sign on one side, quiet form on the other */
+.desk-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 18px 60px #392f2010;
+}
+
+.desk-room {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  min-height: 440px;
+  padding: clamp(22px, 4vw, 48px);
+  background: linear-gradient(125deg, #faf8f3, #e4ddd1 65%, #f3efea);
+}
+
+.desk-arch {
+  position: absolute;
+  inset: 10% 19% -12%;
+  border: 1px solid #cec4b5;
+  border-radius: 180px 180px 0 0;
+  background: linear-gradient(110deg, #fffdf9 12%, #eee8de 65%, #cfc4b5);
+  box-shadow: 0 0 0 11px #ede8df, 0 0 0 12px #d6cdbf,
+              inset -12px 0 22px #75654a15;
+}
+
+.desk-plaque, .desk-date {
+  position: relative;
+  z-index: 1;
+  border: 1px solid #fff;
+  background: #ffffffb8;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 26px #4939230c;
+}
+
+.desk-plaque { padding: 24px; border-radius: 14px; }
+.desk-plaque h2 {
+  margin: 12px 0 8px;
+  font: 400 clamp(2rem, 4vw, 3.2rem)/1.02 var(--display);
+  letter-spacing: -.04em;
+}
+.desk-plaque h2 em { color: var(--stone); font-weight: 400; }
+.desk-plaque p { margin: 0; color: var(--quiet); font-size: .88rem; }
+
+.desk-form { align-self: center; padding: clamp(26px, 5vw, 64px); }
+.desk-form h1, .desk-mast h1 {
+  margin: 0;
+  font: 400 clamp(2.4rem, 4.5vw, 4.2rem)/1.04 var(--display);
+  letter-spacing: -.045em;
+}
+.desk-form label { margin: 18px 0 6px; font-size: .9rem; font-weight: 600; }
+.desk-form input, .desk-tools input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #cfc8be;
+  border-radius: 9px;
+  background: #fdfcfb;
+  color: #282622;
+  font: inherit;
+}
+.desk-password { position: relative; }
+.desk-password input { padding-right: 64px; }
+.desk-password button {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  padding: 5px 9px; border: 0; background: transparent; color: #695743;
+}
+.desk-primary {
+  width: 100%; margin-top: 22px; padding: 13px 18px;
+  background: #302b26; color: white; border: 0; border-radius: 9px;
+}
+.desk-primary:disabled, .desk-tools button:disabled { opacity: .6; }
+
+/* Dashboard: date plaque, real totals, ruled appointment ledger */
+.desk-mast {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; padding-bottom: 24px;
+}
+.desk-mast .desk-muted { margin: 10px 0 0; }
+.desk-date {
+  min-width: 165px; padding: 18px 22px;
+  border-radius: 14px; border-color: var(--line);
+  background: linear-gradient(125deg, #fff, #f3efe8);
+}
+.desk-date span, .desk-figures span, .desk-table small {
+  display: block; color: var(--quiet); font-size: .84rem;
+}
+.desk-date strong { display: block; margin-top: 6px; font-weight: 600; }
+
+.desk-figures {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  overflow: hidden; margin-bottom: 24px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(110deg, #fff, #f7f4ef);
+}
+.desk-figures > div { padding: clamp(14px, 2.7vw, 28px); }
+.desk-figures > div + div { border-left: 1px solid var(--line); }
+.desk-figures strong {
+  display: block; margin-top: 4px;
+  font: 400 2.4rem/1.05 var(--display);
+}
+
+.desk-ledger {
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line); border-radius: 18px; background: #fff;
+}
+.desk-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.desk-tools input { flex: 1 1 190px; width: auto; min-width: 0; }
+.desk-tools button {
+  padding: 9px 15px; border: 1px solid var(--line);
+  border-radius: 8px; background: #faf8f4; color: #342f28;
+}
+.desk-tools button:hover { background: #eee8df; }
+
+.desk-table-wrap { overflow-x: auto; }
+.desk-table { width: 100%; border-collapse: collapse; text-align: left; }
+.desk-table th, .desk-table td {
+  padding: 15px 10px; border-bottom: 1px solid var(--line);
+}
+.desk-table th { color: var(--quiet); font-size: .8rem; font-weight: 600; }
+.desk-table td { font-size: .93rem; }
+.desk-table small { margin-top: 5px; }
+.desk-table tbody tr:last-child td { border-bottom: 0; }
+.desk-table tbody tr:hover { background: #faf8f4; }
+.desk-badge {
+  display: inline-block; padding: 4px 10px; border-radius: 20px;
+  border: 1px solid #ded4c7; background: #f5f0e9;
+  color: #61503c; font-size: .82rem; text-transform: capitalize;
+}
+
+/* Motion responds to the visitor; nothing spins continuously. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .desk-room::after, .reception-window::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 32%, #ffffff80 49%, transparent 64%);
+    transform: translateX(-110%); transition: transform .95s ease;
+  }
+  .desk-room:hover::after, .reception-window:hover::after {
+    transform: translateX(110%);
+  }
+  .desk-arch, .desk-plaque, .reception .glass-sign {
+    transition: transform .55s ease;
+  }
+  .desk-room:hover .desk-arch { transform: translateY(-5px); }
+  .desk-room:hover .desk-plaque,
+  .reception-window:hover .glass-sign { transform: translateY(-3px); }
+  .reception .glass-sign { z-index: 1; }
+}
+
+@media (max-width: 720px) {
+  .desk-login { grid-template-columns: 1fr; }
+  .desk-room { min-height: 180px; }
+  .desk-plaque { width: fit-content; padding: 14px 20px; }
+  .desk-plaque h2 { font-size: 1.8rem; }
+  .desk-mast { align-items: flex-start; flex-direction: column; }
+  .desk-date { min-width: 0; padding: 10px 14px; }
+  .desk-figures strong { font-size: 1.9rem; }
+  .desk-table th, .desk-table td { padding: 12px 6px; }
+}
